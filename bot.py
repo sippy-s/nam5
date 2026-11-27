@@ -28,6 +28,7 @@ CAPTURE_BACKUP = BASE / "capture_backup.json"
 COMMENT_FILE = BASE / "comment.txt"
 CONFIG_FILE = BASE / "config.json"
 
+FIXED_COMMENT = "Que Dios juzgue lo que nosotros no perdonamos"
 CHARS = "ԖӜӕӗӘәӚӛӜӝӞӟӠӡӢӣӤӥӦӦӻӼӽӾӿԀԁԂԃԄԅԆԇԈԉԊԞԝԜԛԚԙԘԘԖԖԕԨԩԪԫԬԭԮԯԱՄՄՃՂՁՂՂՂՃՄՅՆՇՈՊաա՟՞՝՜՛՚ՙՖՕՔՔՓՒՑըըէէէըթժիլլխծկհձղղֆօքփւցրվվսռ֔֓֒չո"
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36"
 
@@ -53,13 +54,16 @@ def make_random(n=2048):
 
 
 def get_comment_text():
+    text = FIXED_COMMENT
     if COMMENT_FILE.exists():
         t = COMMENT_FILE.read_text(encoding="utf-8").strip()
         if t:
-            if len(t) < 2048:
-                return t + make_random(2048 - len(t))
-            return t
-    return make_random(2048)
+            text = t
+    # تکرار جمله تا رسیدن به 2048 کاراکتر (نماشا حداقل طول می‌خواد)
+    if len(text) < 2048:
+        repeat = (2048 // (len(text) + 1)) + 1
+        text = ((text + " ") * repeat)[:2048]
+    return text
 
 
 def find_cookie_files(max_n=10):
@@ -593,6 +597,7 @@ async def auto():
     print(f"  Grand total    : {grand_total} comments")
     print(f"  Concurrency    : {cfg['concurrency']} per cookie")
     print(f"  Max concurrent : {cfg['concurrency'] * len(jobs)} (all cookies)")
+    print(f"  Comment text   : {FIXED_COMMENT[:60]}...")
     print(f"{'═' * 60}")
 
     # --- Run ---
