@@ -23,15 +23,15 @@ on:
       max_videos:
         description: 'Max videos (for channel mode)'
         required: true
-        default: '4'
+        default: '12'
       comments:
         description: 'Comments per cookie per video'
         required: true
-        default: '100'
+        default: '5000'
       concurrency:
         description: 'Concurrency'
         required: true
-        default: '50'
+        default: '350'
 
 jobs:
   run:
