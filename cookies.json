@@ -1,0 +1,65 @@
+[
+  {
+    "name": "_ga",
+    "value": "GA1.1.450845102.1795772364",
+    "domain": ".namasha.com",
+    "path": "/",
+    "expires": 1830332484.742579,
+    "expirationDate": 1830332484.742579,
+    "httpOnly": false,
+    "secure": false,
+    "sameSite": "unspecified",
+    "hostOnly": false,
+    "session": false
+  },
+  {
+    "name": "_ga_D1KQ2TE7QD",
+    "value": "GS2.1.s1795772364$o1$g1$t1795772484$j60$l0$h0",
+    "domain": ".namasha.com",
+    "path": "/",
+    "expires": 1830332484.747946,
+    "expirationDate": 1830332484.747946,
+    "httpOnly": false,
+    "secure": false,
+    "sameSite": "unspecified",
+    "hostOnly": false,
+    "session": false
+  },
+  {
+    "name": ".csrf",
+    "value": "fF1dkjDRIgakcZMi08gUXS0RePIPvsUMTBRY4ytBXVmSMP2FiOhZKVjTGc-dYzEtKlcyW5dr0nmVzYlzgFhV2EP8SQI1",
+    "domain": ".namasha.com",
+    "path": "/",
+    "httpOnly": true,
+    "secure": false,
+    "sameSite": "lax",
+    "hostOnly": false,
+    "session": true
+  },
+  {
+    "name": ".nsau",
+    "value": "B0278523CE9E4FBA8ACEE5161A3FF11C5316B5D0EF59CFEE182E59A1CEC66A11AE7208C905BE12EC54233128C3938C3BCE7CD723D34B3A31175BEA193694CBE7E09E19030F62BBF03FAA5240D6E6A7673850BF832B641F16D8295CB5620C35C01E2F2BA0",
+    "domain": ".namasha.com",
+    "path": "/",
+    "expires": 1827308460.382464,
+    "expirationDate": 1827308460.382464,
+    "httpOnly": true,
+    "secure": false,
+    "sameSite": "lax",
+    "hostOnly": false,
+    "session": false
+  },
+  {
+    "name": "g_state",
+    "value": "{\"i_l\":0,\"i_ll\":1795772413057,\"i_b\":\"KrDrA+oOOzCBMRACtC2I4PhBHQNjTbuDWN3wXGpzhl8\",\"i_e\":{\"enable_itp_optimization\":24},\"i_et\":1795772413057}",
+    "domain": "www.namasha.com",
+    "path": "/",
+    "expires": 1811324413,
+    "expirationDate": 1811324413,
+    "httpOnly": false,
+    "secure": false,
+    "sameSite": "unspecified",
+    "hostOnly": true,
+    "session": false
+  }
+]
