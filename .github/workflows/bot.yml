@@ -2,6 +2,36 @@ name: Namasha Bot
 
 on:
   workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Mode: channel | video | videos'
+        required: true
+        default: 'videos'
+        type: choice
+        options:
+          - channel
+          - video
+          - videos
+      channel_url:
+        description: 'Channel URL (only if mode=channel)'
+        required: false
+        default: ''
+      video_urls:
+        description: 'Video URLs (one per line, only if mode=video/videos)'
+        required: false
+        default: ''
+      max_videos:
+        description: 'Max videos (for channel mode)'
+        required: true
+        default: '4'
+      comments:
+        description: 'Comments per cookie per video'
+        required: true
+        default: '100'
+      concurrency:
+        description: 'Concurrency'
+        required: true
+        default: '50'
 
 jobs:
   run:
@@ -22,28 +52,73 @@ jobs:
           pip install httpx playwright
           python -m playwright install --with-deps chromium
 
-      - name: Show files
+      - name: Build config.json from inputs
         run: |
-          echo "=== Files ==="
-          ls -la
-          echo "=== config ==="
-          cat config.json || echo "MISSING"
-          echo "=== cookies ==="
-          ls -la cookies*.json || echo "NO COOKIES"
+          python - <<'EOF'
+          import json, os, glob
+
+          mode = os.environ["MODE"].strip()
+          channel_url = os.environ.get("CHANNEL_URL", "").strip()
+          video_urls_raw = os.environ.get("VIDEO_URLS", "")
+          max_videos = int(os.environ.get("MAX_VIDEOS", "4"))
+          comments = int(os.environ.get("COMMENTS", "100"))
+          concurrency = int(os.environ.get("CONCURRENCY", "50"))
+
+          video_urls = [l.strip() for l in video_urls_raw.splitlines() if l.strip()]
+
+          # پیدا کردن همه فایل‌های کوکی موجود
+          cookie_files = []
+          if os.path.exists("cookies.json"):
+              cookie_files.append("cookies.json")
+          for i in range(1, 11):
+              p = f"cookies{i}.json"
+              if os.path.exists(p):
+                  cookie_files.append(p)
+
+          if not cookie_files:
+              raise SystemExit("❌ No cookie files found in repo")
+
+          cfg = {
+              "mode": mode,
+              "channel_url": channel_url if mode == "channel" else "",
+              "video_urls": video_urls if mode in ("video", "videos") else [],
+              "max_videos": max_videos,
+              "comments_per_cookie_per_video": {c: comments for c in cookie_files},
+              "concurrency": concurrency,
+          }
+
+          # validation
+          if mode == "channel" and not channel_url:
+              raise SystemExit("❌ mode=channel but channel_url is empty")
+          if mode in ("video", "videos") and not video_urls:
+              raise SystemExit("❌ mode=video/videos but video_urls is empty")
+
+          with open("config.json", "w", encoding="utf-8") as f:
+              json.dump(cfg, f, indent=2, ensure_ascii=False)
+
+          print("=== Generated config.json ===")
+          print(json.dumps(cfg, indent=2, ensure_ascii=False))
+          EOF
+        env:
+          MODE: ${{ github.event.inputs.mode }}
+          CHANNEL_URL: ${{ github.event.inputs.channel_url }}
+          VIDEO_URLS: ${{ github.event.inputs.video_urls }}
+          MAX_VIDEOS: ${{ github.event.inputs.max_videos }}
+          COMMENTS: ${{ github.event.inputs.comments }}
+          CONCURRENCY: ${{ github.event.inputs.concurrency }}
 
       - name: Run bot
         env:
           PYTHONUNBUFFERED: "1"
         run: python bot.py auto
 
-      - name: Upload artifacts (always)
+      - name: Upload artifacts
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: debug-output
+          name: bot-output
           path: |
             capture.json
             capture_backup.json
-            page_debug.html
-            debug_screenshot.png
+            config.json
           if-no-files-found: ignore
