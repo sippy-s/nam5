@@ -1,16 +1,16 @@
 {
   "mode": "channel",
-  "channel_url": "https://www.namasha.com/illit.fan",
+  "channel_url": "https://www.namasha.com/Alucard313",
   "video_urls": [
-    "https://www.namasha.com/v/f7VGlEcd",
-    "https://www.namasha.com/v/rLUciD1x",
-    "https://www.namasha.com/v/TqbELivM",
-    "https://www.namasha.com/v/yjwVg5lF"
+    "",
+    "",
+    "",
+    ""
   ],
-  "max_videos": 100,
+  "max_videos": 13,
   "comments_per_cookie_per_video": {
-    "cookies.json": 0,
-    "cookies1.json": 500,
+    "cookies.json": 300,
+    "cookies1.json": 0,
     "cookies2.json": 0,
     "cookies3.json": 0,
     "cookies4.json": 0
